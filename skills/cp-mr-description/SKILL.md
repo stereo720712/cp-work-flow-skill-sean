@@ -70,9 +70,9 @@ git diff origin/master...HEAD --stat
 
 「與禪道業務梳理的差異」與「對應驗收標準」兩欄的來源：
 
-- 禪道主任務描述（`{task_dir}/project-doc/` 內的主任務 HTML，或使用者提供的禪道內容），版本以 `handoff/requirement-changes.md` 最新 R 為準。
+- 禪道後端子任務描述（`{task_dir}/project-doc/` 內的後端子任務 HTML，或使用者提供的禪道內容），版本以 `handoff/requirement-changes.md` 最新 R 為準。
 - 自測報告與 `cp-code-review` 結果中對應 AC 的測試。
-- 發現 code 與禪道業務規則不一致時，在差異欄列出，並提醒使用者回填禪道主任務；撰寫定義見 `cp-task-template` skill 的 `references/zentao-writing-rules.md`。
+- 發現 code 與禪道業務規則不一致時，在差異欄列出，並提醒使用者更新禪道後端子任務；撰寫定義見 `cp-task-template` skill 的 `references/zentao-writing-rules.md`。
 
 ### Step 4：呈現結果
 

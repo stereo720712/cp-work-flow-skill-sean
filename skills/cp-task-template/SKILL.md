@@ -23,8 +23,8 @@ description: >
 **產出物：**
 1. **任務資料夾**：以 `cp-task-folder-template` 建立 `task-{編號}/`（含 project-doc / test-file-script / tool / handoff / end-version-report / other 六分類 + README + workflow state + affected repos）
 2. **主任務描述** HTML（需求背景、需求內容、前後端業務梳理、驗收標準草稿、影響服務、估時、需求變更紀錄）
-3. **後端子任務描述** HTML（實作說明 + 自測報告框架，需求引用主任務）
-4. **前端子任務描述** HTML（改動表格，自測對應 AC）
+3. **後端子任務描述** HTML（後端需求內容、業務梳理、驗收標準、與主任務的差異 + 實作說明 + 自測報告框架）
+4. **前端子任務描述** HTML（前端需求內容、業務梳理、驗收標準、與主任務的差異 + 改動表格）
 5. **會議與收尾文件**：`task-estimation.html`、`pre-dev-brief.html`、`business-brief.html`、`release-assessment.html` 由流程階段產出；MR 後再產交付測試部門的測試場景用例 `test-scenarios.html`
 
 ---
@@ -107,7 +107,8 @@ cp -r ~/.claude/skills/cp-task-template/references/task-folder-template \
 閱讀 `references/backend-subtask-template.md`，根據任務資訊填入模板，產出完整 HTML。
 
 重點：
-- 不重抄需求背景與需求內容，開頭引用主任務編號與版本
+- 需求背景引用主任務；後端需求內容、業務梳理、驗收標準用開發者的理解另寫一份，把主任務不明確處寫清楚
+- 列出「與主任務的差異／補充」，沒有寫「無」；子任務補充的 AC 標「（子任務補充，待確認）」
 - 修改內容具體說明每個服務改了什麼
 - 測試流程開頭標註對應的後端 AC 編號
 - 每個受影響的後端服務建立一組測試表格
@@ -123,6 +124,7 @@ cp -r ~/.claude/skills/cp-task-template/references/task-folder-template \
 - 每個受影響的前端 repo 各一行
 - 改動範圍條列具體改動項目
 - 自測以使用者操作角度描述驗證點
+- 前端需求內容、業務梳理、驗收標準另寫一份，列出與主任務的差異／補充
 
 ### Step 6：呈現結果
 
@@ -151,7 +153,7 @@ cp -r ~/.claude/skills/cp-task-template/references/task-folder-template \
 
 - **文件依分級產出**：`task-estimation.html` 與 `pre-dev-brief.html` 是必要文件；`business-brief.html`、`release-assessment.html` 依任務分級與上線風險產出。
 - **HTML 格式輸出**：必須是可直接貼入禪道的 HTML，不是 Markdown。
-- **主任務是需求唯一來源**：需求背景、需求內容、業務梳理、驗收標準只寫在主任務；子任務引用，不複製。需求有變時更新主任務並新增需求變更紀錄（見 `references/zentao-writing-rules.md`）。
+- **主任務與子任務各寫一份**：主任務是需求方的版本；寫主任務的人未必足夠理解，所以後端、前端子任務各自也寫需求內容、業務梳理、驗收標準。兩邊不一致要在子任務列出差異並與需求方確認。主任務由需求方維護，開發不修改；每個人把自己負責的子任務說明清楚即可（見 `references/zentao-writing-rules.md`）。
 - **驗收標準只能起草**：Agent 產出的驗收標準一律標「草稿，待確認」，不得自行標為已確認。
 - **不確定的地方用 `{待補充}` 標示**：讓使用者知道哪裡需要自己補充，不要憑空捏造 API 細節。
 - **業務邏輯要說人話**：描述要清楚，讓不熟悉這個功能的隊友也能看懂。

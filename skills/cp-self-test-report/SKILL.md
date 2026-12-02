@@ -101,7 +101,7 @@ Codebase 根目錄：`~/Documents/cp-code/backend-v2`
 若 `pre-dev-brief.html` 或 `release-assessment.html` 已存在，自測案例要覆蓋其中的 P0 / 高風險項目，尤其 DB / Redis 影響與預發驗證重點。
 
 **對應驗收標準（主任務有 AC 時必須）：**
-- 每個測試流程開頭標註對應的主任務後端 AC 編號（`【AC-B1】`）；不對應 AC 的補充測試標 `【補充】`。
+- 每個測試流程開頭標註對應的後端 AC 編號（`【AC-B1】`，以後端子任務的驗收標準為準，含沿用主任務與子任務補充的 AC）；不對應 AC 的補充測試標 `【補充】`。
 - 每條後端 AC 至少有一個測試涵蓋；無法測的 AC 在「其他測試結果」說明原因與替代驗證方式。
 - 驗收標準仍是「草稿，待確認」時，照草稿對應，並在報告開頭註明 AC 尚未確認。
 - 定義見 `cp-task-template` skill 的 `references/zentao-writing-rules.md`。

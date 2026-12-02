@@ -80,7 +80,7 @@ git diff origin/master...HEAD --stat
 - 併發 / 一致性風險：race condition、重複扣款、重複入帳、rollback 失效
 - 安全性：userId 是否來自 Token、金額是否用 BigDecimal、敏感資料是否洩漏
 - Regression 風險：舊流程是否被改壞、既有 API 相容性
-- 業務一致性：若有禪道主任務的業務規則與驗收標準（或 `{task_dir}` 內的主任務 HTML），逐條對照 diff；規則有寫但 code 沒做、code 做了但規則沒寫、行為與規則不同，都列為問題，並標明應改 code 還是應回填禪道業務梳理（定義見 `cp-task-template` skill 的 `references/zentao-writing-rules.md`）
+- 業務一致性：若有禪道主任務、後端子任務的業務規則與驗收標準（或 `{task_dir}` 內的主任務／子任務 HTML），逐條對照 diff；子任務與主任務不一致、但「與主任務的差異」沒列出的也要提出；規則有寫但 code 沒做、code 做了但規則沒寫、行為與規則不同，都列為問題，並標明應改 code 還是應更新後端子任務的業務梳理（定義見 `cp-task-template` skill 的 `references/zentao-writing-rules.md`）
 
 **一般面向：**
 - 架構邊界：Open 不直接呼叫 Base、BLL 不直接用 Mapper
@@ -170,7 +170,7 @@ glab mr diff {MR_ID}
 - MR 描述與實際改動是否一致
 - 是否有多餘的改動（與任務無關的修改）
 - 是否有遺漏的改動（任務描述提到但 code 沒有做的）
-- 禪道主任務業務規則與 code 是否一致；MR 描述若記錄「與禪道業務梳理的差異」，確認差異已回填禪道
+- 禪道後端子任務業務規則與 code 是否一致；MR 描述若記錄「與禪道業務梳理的差異」，確認差異已更新到後端子任務
 
 #### Step 4：輸出 Review 結果
 
