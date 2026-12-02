@@ -181,12 +181,13 @@ Repo 狀態另有一套（見「Repo Inventory」）。兩者同步規則：任�
 處理流程：
 
 1. 在 `handoff/requirement-changes.md` 新增一筆需求變更紀錄，版本號依序遞增：`R1`、`R2`、`R3`。
-2. 比對變更內容與已完成階段，判斷受影響範圍。
-3. 將受影響的 `done` 階段改為 `needs_update`。
-4. 未受影響的階段保持 `done`，不得重做。
-5. 更新 `workflow-state.md` 的目前需求版本與受影響 repo / 文件狀態。
-6. 回報使用者：哪些產物需要更新、哪些可以沿用、是否需要人工 coding。
-7. 等使用者確認後，再更新對應文件或進入 coding / review / MR 階段。
+2. 若變更涉及需求內容、業務規則或驗收標準，禪道主任務描述標記 `needs_update`：要更新「需求內容」版本號與日期、對應的業務規則或 AC，並在主任務「需求變更紀錄」新增同版本一列；列出需要同步的子任務（後端／前端／測試）。主任務描述更新前不進入 coding。
+3. 比對變更內容與已完成階段，判斷受影響範圍。
+4. 將受影響的 `done` 階段改為 `needs_update`。
+5. 未受影響的階段保持 `done`，不得重做。
+6. 更新 `workflow-state.md` 的目前需求版本與受影響 repo / 文件狀態。
+7. 回報使用者：哪些產物需要更新、哪些可以沿用、是否需要人工 coding；主任務描述有變時，提供更新後的主任務 HTML 並提醒回填禪道、同步子任務。
+8. 等使用者確認後，再更新對應文件或進入 coding / review / MR 階段。
 
 影響判斷規則：
 
@@ -199,6 +200,7 @@ Repo 狀態另有一套（見「Repo Inventory」）。兩者同步規則：任�
 - 開發文件內的 mermaid 與對應 drawio 一律同時標記 `needs_update`，且先改 mermaid 再重產 drawio。
 - 影響 repo 範圍、實作策略、驗收條件、風險或交付時間：任務估時標記 `needs_update`。
 - 前後端業務互動流程變更，例如頁面入口、操作步驟、前端 request / response 處理、錯誤提示、角色權限：`pre-dev-brief.html`、自測報告、MR 描述、測試場景用例標記 `needs_update`；若影響 API 或前後端實作，再標記後端開發文件與 coding。
+- 需求內容、業務規則或驗收標準任何變更：禪道主任務描述（含需求變更紀錄）標記 `needs_update`；已寫的測試子任務、自測報告中對應 AC 的案例一併標記。
 - 只改禪道文字描述：任務模板或 MR 描述標記 `needs_update`。
 - 只補測試說明：自測報告標記 `needs_update`。
 - 會議後調整業務流程、風險或測試範圍：`pre-dev-brief.html` 標記 `needs_update`；complex 任務同步更新 `business-brief.html`，若涉及上線策略則更新 `release-assessment.html`；若影響實作，再標記後端開發文件與 coding。
@@ -206,6 +208,17 @@ Repo 狀態另有一套（見「Repo Inventory」）。兩者同步規則：任�
 - MR 建立後又變更需求、測試失敗或 code diff 變動：測試場景用例標記 `needs_update`，待 MR / 文件重新定案後再重產。
 - MR 已建立後才變更需求：不自動重開 MR，只標記 MR 需要更新並等待使用者確認。
 - 需求新增或移除服務 / repo：`affected-repos.md` 標記 `needs_update`，並重新判斷 review、commit、push、MR 範圍；`diagrams/` 的 `architecture` 一併標記。
+
+## 禪道任務撰寫閘門
+
+撰寫定義以 `cp-task-template` skill 的 `references/zentao-writing-rules.md` 為準。總控在以下時間點檢查，不符合時回報使用者並標記對應文件 `needs_update`，不自行略過：
+
+| 時間點 | 檢查項目 | 不符合時 |
+|---|---|---|
+| 進入 coding 前 | 主任務有需求背景、需求內容（無未定案問句）、驗收標準 | 驗收標準仍是草稿：提醒交給 banana、Yuna、主管確認；使用者決定先開發時，在 `workflow-state.md` 記錄 `acceptance: draft` 與原因 |
+| 需求變更時 | 依「需求變更處理」更新主任務需求內容／業務規則／AC 與需求變更紀錄 | 主任務描述標 `needs_update`，更新前不進 coding |
+| review／提測前 | 主任務業務規則與 code diff 逐條一致；自測案例對應 AC 編號 | 列出差異，產出更新後的業務梳理供回填；有 AC 未被測到時列出 |
+| MR 前／結案前 | 主任務「目前版本」等於 `requirement-changes.md` 最新 R；業務梳理已回填最終版 | 標記主任務描述 `needs_update`，提醒回填後再交付 |
 
 ## Karpathy Guidelines 品質閘門
 
@@ -333,7 +346,7 @@ HTML 表格固定欄位：
 - 影響範圍：影響哪些服務、API、DB、Redis、MQ、排程、回調、前端頁面或外部系統；不確定項標 `待確認`。
 - 業務流程：用條列或流程圖說明主要流程、狀態流轉與前後端互動；附上 `diagrams/` 下對應的 `.drawio` 檔名，有 PNG 時一併引用。
 - 風險與注意事項：整理金流、訂單狀態、權限、幣種、回調、排程、資料一致性、相容性與前後端顯示落差等風險。
-- 測試與驗收重點：列出後端自測、前後端聯調、QA 必測路徑、異常路徑與回歸範圍。
+- 測試與驗收重點：引用主任務驗收標準（AC-B／AC-F 編號與確認狀態），再補後端自測、前後端聯調、QA 必測路徑、異常路徑與回歸範圍。
 - 開發估時：引用 `task-estimation.html` 的估時摘要。
 - 待主管 / PM / QA 確認事項：列出需要會上確認的決策。
 - 不做範圍：明確列出本次不處理的功能、資料修復、相容場景或前端改動。

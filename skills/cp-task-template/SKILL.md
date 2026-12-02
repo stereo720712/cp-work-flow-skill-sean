@@ -18,11 +18,13 @@ description: >
 
 根據使用者描述的任務需求，產出三份結構化 HTML，可直接貼入禪道對應任務的「任務描述」欄位。
 
+**撰寫定義一律依 `references/zentao-writing-rules.md`**（需求背景、需求內容、前後端業務梳理、驗收標準、需求變更紀錄的定義與檢查點）。產出前先讀該檔。
+
 **產出物：**
 1. **任務資料夾**：以 `cp-task-folder-template` 建立 `task-{編號}/`（含 project-doc / test-file-script / tool / handoff / end-version-report / other 六分類 + README + workflow state + affected repos）
-2. **主任務描述** HTML
-3. **後端子任務描述** HTML（含業務邏輯說明 + 自測報告框架）
-4. **前端子任務描述** HTML（改動表格）
+2. **主任務描述** HTML（需求背景、需求內容、前後端業務梳理、驗收標準草稿、影響服務、估時、需求變更紀錄）
+3. **後端子任務描述** HTML（實作說明 + 自測報告框架，需求引用主任務）
+4. **前端子任務描述** HTML（改動表格，自測對應 AC）
 5. **會議與收尾文件**：`task-estimation.html`、`pre-dev-brief.html`、`business-brief.html`、`release-assessment.html` 由流程階段產出；MR 後再產交付測試部門的測試場景用例 `test-scenarios.html`
 
 ---
@@ -41,7 +43,9 @@ URL 裡的 `task-view-{編號}` 即任務編號。從頁面取得任務標題、
 從使用者描述（或禪道頁）中識別以下資訊：
 
 - **任務標題**：影響的系統（如【管理後台】【收銀台】）+ 功能描述
-- **任務情境**：問題背景或功能說明（條列式）
+- **需求背景**：為什麼要做、影響誰、不做的風險
+- **需求內容**：要做的事（已定案的結論）與待確認事項
+- **驗收線索**：使用者或禪道已提到的驗收條件、預期結果、不做範圍
 - **後端影響範圍**：哪些服務需要改動、改了什麼
 - **前端影響範圍**：哪些前端 repo 需要改動、改了什麼
 - **任務編號**（若已知）：CP-XXXX
@@ -90,16 +94,22 @@ cp -r ~/.claude/skills/cp-task-template/references/task-folder-template \
 閱讀 `references/main-task-template.md`，根據任務資訊填入模板，產出完整 HTML。
 
 重點：
-- 情境描述用條列式，清楚說明為什麼需要這個功能
-- 業務梳理連結先留空（`業務梳理Confluence：` 後面不填）
+- **需求背景**只寫為什麼、影響誰、不做的風險；不要放根因分析、做法或進度
+- **需求內容**每條都是結論；資訊不足或未定案的放「待確認事項」，不要寫「看能否」
+- **業務梳理**分「業務規則」與「實作摘要」，前後端各一段；建立時資訊不足可先寫已知規則，其餘標 `{待補充}`；前端無改動寫「無前端改動」
+- **驗收標準**依已知需求起草後端 AC-B、前端 AC-F，標題保持「草稿，待確認」，並提醒使用者交給 banana、Yuna、主管確認
+- **估時**只列實際工作項目，不保留 `ex：` 範例列
 - 影響服務列出所有相關後端服務與前端專案，branch 留空
+- 需求變更紀錄先寫 `R0 {日期}：初始需求`
 
 ### Step 4：產出後端子任務描述 HTML
 
 閱讀 `references/backend-subtask-template.md`，根據任務資訊填入模板，產出完整 HTML。
 
 重點：
-- 業務邏輯說明要具體，說明問題背景與修改了什麼
+- 不重抄需求背景與需求內容，開頭引用主任務編號與版本
+- 修改內容具體說明每個服務改了什麼
+- 測試流程開頭標註對應的後端 AC 編號
 - 每個受影響的後端服務建立一組測試表格
 - 測試案例要涵蓋正向流程和主要異常流程
 - API 路徑、Input/Output 盡量根據描述推斷，若不確定用 `{待補充}` 標示
@@ -141,6 +151,8 @@ cp -r ~/.claude/skills/cp-task-template/references/task-folder-template \
 
 - **文件依分級產出**：`task-estimation.html` 與 `pre-dev-brief.html` 是必要文件；`business-brief.html`、`release-assessment.html` 依任務分級與上線風險產出。
 - **HTML 格式輸出**：必須是可直接貼入禪道的 HTML，不是 Markdown。
+- **主任務是需求唯一來源**：需求背景、需求內容、業務梳理、驗收標準只寫在主任務；子任務引用，不複製。需求有變時更新主任務並新增需求變更紀錄（見 `references/zentao-writing-rules.md`）。
+- **驗收標準只能起草**：Agent 產出的驗收標準一律標「草稿，待確認」，不得自行標為已確認。
 - **不確定的地方用 `{待補充}` 標示**：讓使用者知道哪裡需要自己補充，不要憑空捏造 API 細節。
 - **業務邏輯要說人話**：描述要清楚，讓不熟悉這個功能的隊友也能看懂。
 - **資料夾一律套模板**：建任務資料夾只能 `cp -r` 複製 `references/task-folder-template`，不要手工 `mkdir`，否則會漏標準骨架。
@@ -151,6 +163,7 @@ cp -r ~/.claude/skills/cp-task-template/references/task-folder-template \
 
 ## 參考範本
 
+- `references/zentao-writing-rules.md` — 禪道任務撰寫規範（各區塊定義、子任務分工、檢查點）
 - `references/main-task-template.md` — 主任務描述 HTML 格式與說明
 - `references/backend-subtask-template.md` — 後端子任務 HTML 格式與說明
 - `references/frontend-subtask-template.md` — 前端子任務 HTML 格式與說明
